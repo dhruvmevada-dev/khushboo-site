@@ -5,6 +5,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 document.addEventListener("DOMContentLoaded", () => {
   initProTheme();
+  initProMobileNav();
   initHeroMetricsAndAbout();
   initProProjects();
   initProSkills();
@@ -12,11 +13,19 @@ document.addEventListener("DOMContentLoaded", () => {
   initProContact();
 });
 
+function initProMobileNav() {
+  const btn = $("#pro-mobile-menu-btn");
+  const links = $("#pro-links");
+  if (!btn || !links) return;
+  btn.addEventListener("click", () => links.classList.toggle("open"));
+  $$("a", links).forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+}
+
 function initProTheme() {
   const saved = localStorage.getItem("khushboo_pro_theme") || "light";
   const apply = (t) => {
     document.documentElement.setAttribute("data-pro-theme", t);
-    $("#pro-theme-btn").textContent = t === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    $("#pro-theme-btn").textContent = t === "dark" ? "☀️ Light" : "🌙 Dark";
   };
   apply(saved);
 

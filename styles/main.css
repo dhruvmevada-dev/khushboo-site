@@ -1344,10 +1344,52 @@ body {
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding: 56px 0;
+  }
+  .hero-section {
+    padding: 32px 0 56px;
+    min-height: auto;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-row .btn {
+    text-align: center;
+  }
+  .currently-strip {
+    grid-template-columns: 1fr;
+  }
   .portfolio-grid, .journal-cards-grid, .polaroid-grid, .skills-bars, .traits-grid, .report-grid {
     grid-template-columns: 1fr;
   }
   .sticker-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .navbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .nav-name {
+    font-size: 1.05rem;
+  }
+  .theme-label {
+    display: none;
+  }
+  .theme-pill {
+    padding: 6px 10px;
+  }
+  .certificate-card {
+    padding: 28px 18px;
+  }
+  .cert-recipient {
+    font-size: 2.2rem;
+  }
+  .contact-card {
+    padding: 24px 18px;
+  }
+  .float-doodle {
+    width: 44px !important;
   }
 }

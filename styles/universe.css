@@ -1051,6 +1051,26 @@ button, input, textarea, select {
   .capsule-form {
     grid-template-columns: 1fr;
   }
+  /* Inline expandable dropdowns inside mobile drawer */
+  .nav-dropdown {
+    width: 100%;
+  }
+  .nav-drop-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+  .nav-drop-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: var(--bg-soft);
+    margin-top: 4px;
+    padding: 6px;
+  }
+  .nav-drop-menu::before {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1061,4 +1081,62 @@ button, input, textarea, select {
     grid-template-columns: 1fr;
   }
   .custom-cursor { display: none; }
+  .welcome-card {
+    padding: 28px 20px;
+  }
+  .pro-switch-link {
+    font-size: 0.74rem;
+    padding: 5px 9px;
+  }
+  .secret-key-btn {
+    font-size: 0.74rem;
+    padding: 5px 8px;
+  }
+  .hero-hud-row {
+    gap: 8px;
+  }
+  .hud-pill {
+    font-size: 0.74rem;
+    padding: 5px 11px;
+  }
+  .visit-spotlight {
+    padding: 12px 14px;
+  }
+  .flipbook-card {
+    padding: 22px 18px;
+    min-height: 320px;
+  }
+  .flipbook-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .compliment-box,
+  .story-card,
+  .quiz-card,
+  .future-card,
+  .dream-panel,
+  .facts-notebook {
+    padding: 22px 18px;
+  }
+  .universe-map-box {
+    height: 300px;
+  }
+  .map-pin {
+    font-size: 0.72rem;
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+  .mini-music-pill {
+    bottom: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    max-width: calc(100vw - 24px);
+  }
+  #mini-track-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 140px;
+  }
 }
