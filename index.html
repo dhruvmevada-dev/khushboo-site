@@ -13,10 +13,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/universe.css" />
 </head>
 <body>
-  <!-- Ambient Floating Sparkle Canvas -->
+  <!-- Personalized Welcome Intro -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Khushboo's Universe">
+    <div class="welcome-card">
+      <img src="assets/pics/01_poses/02_waving_floral_dress.webp" alt="Khushboo waving" class="welcome-avatar" />
+      <span class="welcome-kicker">✨ Digital Universe &amp; Scrapbook</span>
+      <h2 class="welcome-title">Welcome to <em>Khushboo's</em> Little Universe</h2>
+      <p class="welcome-sub">A cozy space filled with 1 AM thoughts, research wins, Polaroids, secret letters, and zero formalities.</p>
+      <button id="welcome-enter-btn" class="btn btn-primary" type="button">Enter Her Universe ✨</button>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Sparkle Canvas + Floating Butterflies/Stars/Flowers -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="floating-universe-layer" class="floating-universe-layer" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -30,16 +43,49 @@
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#journal">Journal</a></li>
-        <li><a href="#playlist">Playlist</a></li>
-        <li><a href="#gallery">Memories</a></li>
-        <li><a href="#keepsakes">Keepsakes</a></li>
-        <li><a href="#contact">Say Hi</a></li>
+        <li class="nav-dropdown">
+          <button class="nav-drop-btn" type="button">Identity ▾</button>
+          <div class="nav-drop-menu">
+            <a href="#about">About Me</a>
+            <a href="#little-things">Little Things</a>
+            <a href="#moodboard">Her Moodboard</a>
+            <a href="#day-in-life">A Day in My Life</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <button class="nav-drop-btn" type="button">Creative ▾</button>
+          <div class="nav-drop-menu">
+            <a href="#portfolio">Portfolio</a>
+            <a href="#magazine">Her Magazine</a>
+            <a href="#journal">1 AM Journal</a>
+            <a href="#playlist">Her Soundtrack</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <button class="nav-drop-btn" type="button">Experiences ▾</button>
+          <div class="nav-drop-menu">
+            <a href="#open-when">Open When...</a>
+            <a href="#compliments">Compliment Generator</a>
+            <a href="#time-capsule">Time Capsule</a>
+            <a href="#play-lab">Adventure &amp; Quiz</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <button class="nav-drop-btn" type="button">Universe ▾</button>
+          <div class="nav-drop-menu">
+            <a href="#gallery">Polaroid Wall</a>
+            <a href="#dreams">Bucket List &amp; Future Me</a>
+            <a href="#dream-life">Dream Life Simulator</a>
+            <a href="#universe-map">Universe Map</a>
+            <a href="#keepsakes">Appreciation Shelf</a>
+            <a href="#contact">Guestbook</a>
+          </div>
+        </li>
       </ul>
 
       <div class="nav-actions">
+        <a href="professional.html" class="pro-switch-link" title="View Professional Portfolio">Pro Portfolio ↗</a>
+        <button id="secret-key-btn" class="secret-key-btn" type="button" title="Tap 3 times to unlock a secret">🗝️ 0/3</button>
         <button id="theme-toggle" class="theme-pill" type="button" aria-label="Toggle 1 AM Starlight Mode" title="Switch between Daylight Cream & 1 AM Starlight">
           <span class="theme-icon" id="theme-icon">☀️</span>
           <span class="theme-label" id="theme-label">Daylight</span>
@@ -59,6 +105,10 @@
 
       <div class="container hero-grid">
         <div class="hero-copy reveal">
+          <div class="hero-hud-row">
+            <span id="live-clock-hud" class="hud-pill">✨ Loading clock...</span>
+            <span id="birthday-hud" class="hud-pill">🎂 Birthday Countdown</span>
+          </div>
           <div class="hero-badge">
             <img src="assets/pics/03_doodles_accents/11_sparkles.webp" alt="" class="badge-doodle" />
             <span>Personal World &amp; Creative Portfolio</span>
@@ -76,6 +126,7 @@
           </div>
 
           <div class="currently-strip" id="currently-strip" aria-label="Current Status"></div>
+          <div class="visit-spotlight" id="visit-spotlight" aria-label="Random Memory of This Visit"></div>
         </div>
 
         <!-- 3D Interactive Parallax Character Stage -->
@@ -259,7 +310,7 @@
         <div class="section-header reveal">
           <span class="section-kicker">06 • Keepsakes &amp; Inner Circle</span>
           <h2 class="section-title">The <em>Appreciation</em> Shelf.</h2>
-          <p class="section-lead">A special shelf of memories, awards, and notes from Dhruv &amp; friends.</p>
+          <p class="section-lead">A special shelf of memories, awards, and notes from your inner circle.</p>
         </div>
 
         <div class="keepsake-tabs reveal" role="tablist">
@@ -285,7 +336,7 @@
 
             <form id="guestbook-form" class="guestbook-form">
               <div class="form-row">
-                <input type="text" id="gb-name" placeholder="Your name (e.g. Dhruv)" required maxlength="40" />
+                <input type="text" id="gb-name" placeholder="Your name (e.g. Aanya)" required maxlength="40" />
               </div>
               <div class="form-row">
                 <textarea id="gb-msg" rows="3" placeholder="Write something sweet, funny, or 1 AM-worthy..." required maxlength="240"></textarea>
@@ -304,6 +355,164 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 9. THE LITTLE THINGS ABOUT ME -->
+    <section id="little-things" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">08 • The Little Things</span>
+          <h2 class="section-title">Tiny Details That Make <em>Khushboo</em>.</h2>
+        </div>
+        <div class="little-things-grid reveal">
+          <div class="favorites-bento" id="favorites-bento"></div>
+          <div class="facts-notebook">
+            <h3>📝 Certified Facts</h3>
+            <ul class="facts-list" id="facts-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HER MOODBOARD -->
+    <section id="moodboard" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">09 • Her Moodboard</span>
+          <h2 class="section-title">Colors, Aesthetics &amp; <em>Soft Things</em>.</h2>
+          <p class="section-lead">Click any color swatch to copy its hex code.</p>
+        </div>
+        <div class="palette-strip reveal" id="palette-strip"></div>
+        <div class="moodboard-grid reveal" id="moodboard-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. HER MAGAZINE (3D FLIPBOOK) -->
+    <section id="magazine" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">10 • Her Magazine</span>
+          <h2 class="section-title">The <em>1 AM</em> Editorial Flipbook.</h2>
+          <p class="section-lead">Flip through pages like a real keepsake magazine.</p>
+        </div>
+        <div class="flipbook-stage reveal">
+          <div class="flipbook-card" id="flipbook-card"></div>
+          <div class="flipbook-controls">
+            <button id="mag-prev" class="btn btn-secondary" type="button">← Previous Page</button>
+            <span id="mag-indicator" style="font-weight:700;font-size:0.9rem">Page 1 of 6</span>
+            <button id="mag-next" class="btn btn-primary" type="button">Next Page →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. OPEN WHEN... LETTERS -->
+    <section id="open-when" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">11 • Open When...</span>
+          <h2 class="section-title">Wax-Sealed <em>Letters</em> for Every Mood.</h2>
+        </div>
+        <div class="open-when-grid reveal" id="open-when-grid"></div>
+      </div>
+    </section>
+
+    <!-- 13. DAILY COMPLIMENT GENERATOR -->
+    <section id="compliments" class="section">
+      <div class="container">
+        <div class="compliment-box reveal">
+          <span class="section-kicker">12 • Daily Compliment Generator</span>
+          <h2 class="section-title">Need a Quick <em>Smile</em>?</h2>
+          <div class="compliment-display" id="compliment-display">
+            Tap the button below for a personalized Khushboo reminder ✨
+          </div>
+          <button id="compliment-btn" class="btn btn-primary" type="button">Generate Compliment 💫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. DIGITAL TIME CAPSULE -->
+    <section id="time-capsule" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">13 • Digital Time Capsule</span>
+          <h2 class="section-title">Letters Sealed for the <em>Future</em>.</h2>
+        </div>
+        <div class="capsule-grid reveal" id="capsule-grid"></div>
+        <form id="capsule-form" class="capsule-form reveal">
+          <input id="cap-title" type="text" placeholder="Capsule title..." required maxlength="50" />
+          <input id="cap-date" type="date" required />
+          <input id="cap-msg" type="text" placeholder="Write a message to your future self..." required maxlength="240" />
+          <button type="submit" class="btn btn-primary">Seal Capsule ⏳</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 15. CHOOSE YOUR ADVENTURE & PERSONALITY QUIZ -->
+    <section id="play-lab" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">14 • Interactive Play Lab</span>
+          <h2 class="section-title">1 AM Adventure &amp; <em>Vibe Quiz</em>.</h2>
+        </div>
+        <div class="interactive-duo reveal">
+          <div class="story-card" id="adventure-box"></div>
+          <div class="quiz-card" id="quiz-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. HER BUCKET LIST & FUTURE ME -->
+    <section id="dreams" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">15 • Bucket List &amp; Future Me</span>
+          <h2 class="section-title">Dreams to Chase &amp; <em>Goals</em> to Keep.</h2>
+        </div>
+        <div class="bucket-progress-wrap reveal">
+          <strong id="bucket-progress-label">Loading progress...</strong>
+          <div class="bucket-bar"><div class="bucket-fill" id="bucket-fill"></div></div>
+        </div>
+        <div class="bucket-grid reveal" id="bucket-grid"></div>
+        <div class="future-card reveal" id="future-me-box" style="margin-top:24px"></div>
+      </div>
+    </section>
+
+    <!-- 17. DREAM LIFE SIMULATOR -->
+    <section id="dream-life" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">16 • Dream Life Simulator</span>
+          <h2 class="section-title">Design Your <em>Dream</em> Aesthetic.</h2>
+        </div>
+        <div class="dream-tabs reveal" id="dream-tabs"></div>
+        <div class="dream-panel reveal" id="dream-panel"></div>
+      </div>
+    </section>
+
+    <!-- 18. A DAY IN MY LIFE -->
+    <section id="day-in-life" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">17 • A Day in My Life</span>
+          <h2 class="section-title">From Morning Chai to <em>1 AM</em>.</h2>
+        </div>
+        <div class="timeline-strip reveal" id="timeline-strip"></div>
+        <div class="timeline-detail reveal" id="timeline-detail"></div>
+      </div>
+    </section>
+
+    <!-- 19. HER UNIVERSE MAP -->
+    <section id="universe-map" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">18 • Her Universe Map</span>
+          <h2 class="section-title">Places of <em>Memory &amp; Dreams</em>.</h2>
+          <p class="section-lead">Click any pin on the map to explore its story.</p>
+        </div>
+        <div class="universe-map-box reveal" id="universe-map-box"></div>
+        <div class="map-info-card reveal" id="map-info-card"></div>
       </div>
     </section>
   </main>
@@ -329,6 +538,12 @@
       <p id="modal-details" class="modal-details"></p>
       <div id="modal-tags" class="modal-tags"></div>
     </div>
+  </div>
+
+  <!-- Floating Persistent Mini Music Player -->
+  <div class="mini-music-pill" aria-label="Background Music Control">
+    <button id="mini-play-toggle" class="mini-music-btn" type="button" aria-label="Play or pause background music">▶</button>
+    <span id="mini-track-title">1 AM Conversations</span>
   </div>
 
   <script type="module" src="scripts/app.js"></script>

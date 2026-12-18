@@ -1,4 +1,7 @@
 import { KHUSHBOO_DATA } from "../data/khushboo_data.js";
+import { initEffects } from "./effects.js";
+import { initWorld } from "./world.js";
+import { initExperiences } from "./experiences.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -31,12 +34,31 @@ function applyTheme(theme) {
   $("#theme-label").textContent = theme === "starlight" ? "1 AM Mode" : "Daylight";
 }
 
-// Mobile Nav
+// Mobile Nav & Dropdowns
 function initNav() {
   const btn = $("#mobile-menu-btn");
   const links = $("#nav-links");
   btn.addEventListener("click", () => links.classList.toggle("open"));
-  $$("a", links).forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+  $$("a", links).forEach((a) =>
+    a.addEventListener("click", () => {
+      links.classList.remove("open");
+      $$(".nav-dropdown").forEach((d) => d.classList.remove("open"));
+    })
+  );
+
+  $$(".nav-drop-btn").forEach((dropBtn) => {
+    dropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const parent = dropBtn.closest(".nav-dropdown");
+      const wasOpen = parent.classList.contains("open");
+      $$(".nav-dropdown").forEach((d) => d.classList.remove("open"));
+      if (!wasOpen) parent.classList.add("open");
+    });
+  });
+
+  document.addEventListener("click", () => {
+    $$(".nav-dropdown").forEach((d) => d.classList.remove("open"));
+  });
 }
 
 // 2. Hero & 3D Parallax Stage
@@ -411,7 +433,7 @@ function initStickersAndGuestbook() {
 
   // Guestbook
   const defaultNotes = [
-    { name: "Dhruv", msg: "From 21 research papers to 1 AM conversations — always rooting for you! 💫" }
+    { name: "Inner Circle", msg: "From 21 research papers to 1 AM conversations — always rooting for you! 💫" }
   ];
   const notes = JSON.parse(localStorage.getItem("khushboo_guestbook") || JSON.stringify(defaultNotes));
 
@@ -503,5 +525,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initGallery();
   initKeepsakes();
   initStickersAndGuestbook();
+  initEffects(showToast);
+  initWorld(showToast);
+  initExperiences(showToast);
   initScrollAndCanvas();
 });
